@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  ros:
+    build: .
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./dark_kinova:/catkin_ws/src
+    devices:
+      - "/dev/bus/usb:/dev/bus/usb"
+    network_mode: "host"
+    environment:
+      - DISPLAY=$DISPLAY
+      - START_RVIZ=false
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    command: >
+      bash -c "source /root/catkin_ws/devel/setup.bash && roslaunch dark_kinova kinova_unity.launch start_rviz:=${START_RVIZ}"
+

@@ -1,0 +1,16 @@
+<launch>
+  <arg name="start_rviz" default="true" />
+
+  <include file="$(find kortex_driver)/launch/kortex_driver.launch">
+    <arg name="arm" value="gen3_lite" />
+    <arg name="gripper" value="gen3_lite_2f" />
+    <arg name="dof" value="6" />
+    <arg name="start_rviz" value="$(arg start_rviz)" />
+
+  </include>
+
+  <include file="$(find ros_tcp_endpoint)/launch/endpoint.launch" />
+
+  <node name="moveit_visualizer" pkg="dark_kinova" type="moveit_visualizer.py" output="screen" />
+
+</launch>
